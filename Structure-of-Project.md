@@ -1,1 +1,19 @@
-ASP.NET Core 5 application with Clean Architecture based on the [uncle bob's article](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+### Folder structure
+---
+
+```
+src                 
+├── domain          # aggregates, aggregates roots, entities, value objects, domain repositories (the interface, but not the implementation), other domain-related classes
+├── application     # interfaces, services and business rules
+├── infrasctructure # external services
+```
+
+### Domain
+This will contain all entities, enums, exceptions, interfaces, types and logic specific to the domain layer.
+
+### Application
+This layer contains all application logic. It is dependent on the domain layer, but has no dependencies on any other layer or project. This layer defines interfaces that are implemented by outside layers. For example, if the application need to access a notification service, a new interface would be added to application and an implementation would be created within infrastructure.
+
+### Infrastructure
+This layer contains classes for accessing external resources such as file systems, web services, smtp, and so on. These classes should be based on interfaces defined within the application layer.
+
